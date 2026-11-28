@@ -18,6 +18,7 @@
 | RNF-SEG03 | RN-013 | 001 | No se loguea la contraseña provisional fuera de dev | `config/ContrasenaProvisionalLogTest` | ✅ |
 | RF09, RF10, RF11-E, RF-P01 | RN-012 | 003 | Proveedor CRUD + validaciones (pendiente) | — (se crean en spec 003) | ⏳ |
 | RF15 | RN-002 | 008 | Stock nunca negativo | — (pendiente) | ⏳ |
+| RF17, RF18 | RN-012 | 001 | Historial por cliente respeta el alcance del vendedor (admin todas, vendedor solo propias; ajenas → página vacía) | `config/VentaClienteAlcanceTest` | ✅ |
 | RF20 | RN-009 | 010 | Venta recalcula total y descuenta stock | — (pendiente) | ⏳ |
 
 > ⏳ = requisito con spec futura; sin test aún. El objetivo de cada feature SDD es mover su fila a ✅
