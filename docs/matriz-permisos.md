@@ -74,7 +74,7 @@ autenticado, sin distinguir rol.
 |---|---|---|---|---|
 | `GET /` | No | Sí (todas) | Sí (solo las suyas) | RF17. |
 | `GET /{id}` | No | Sí | Sí (solo las suyas) | RF18. |
-| `GET /cliente/{clienteId}` | No | Sí | Sí (**sin filtro**) | Ver decisión pendiente D1. |
+| `GET /cliente/{clienteId}` | No | Sí (todas) | Sí (solo propias) | D1 resuelta: filtra por vendedor en la consulta. |
 | `POST /`, `POST /apartados` | No | Sí | Sí | RF20. |
 
 ### Apartados — `/api/v1/apartados`
@@ -104,14 +104,14 @@ peticiones `OPTIONS` (preflight CORS).
 | Vendedor ve solo sus ventas (lista y detalle) — RF17/RF18 | `VentaController` | Implementada. |
 | Vendedor busca casos solo de sus ventas — RF26 | `PostventaService.buscarPorFactura` | Implementada, con test unitario. |
 | Vendedor ve solo los casos que abrió | `PostventaService.listarPorVendedor` | Implementada. |
-| Vendedor ve ventas de un cliente | `VentaController.ventasPorCliente` | **Sin filtro** (D1). |
+| Vendedor ve ventas de un cliente | `VentaController.ventasPorCliente` | Filtrado por vendedor (D1 resuelta). |
 | Vendedor ve apartados de otros vendedores | `ApartadoService` | **Sin filtro** (D2). |
 
 ## 5. Decisiones y pendientes
 
-- **D1.** `GET /ventas/cliente/{id}` devuelve todas las ventas del cliente sin importar qué vendedor las
-  registró. Su comentario dice que sirve para ver el historial al armar una venta (RF-B01), pero RF17
-  limita al vendedor a sus propias ventas. Hay que decidir si se filtra o si se acepta como excepción.
+- **D1 (resuelta).** `GET /ventas/cliente/{id}` devuelve al vendedor solo sus ventas; 
+   el administrador ve todas. Si el cliente solo tiene ventas ajenas, 
+   la respuesta es 200 con página vacía. Cubierta por VentaClienteAlcanceTest.
 - **D2.** Los requisitos de apartados (RF-V01) no limitan al vendedor a los suyos. Confirmar que es lo deseado.
 - **D3.** Swagger y `/v3/api-docs` son públicos en todos los perfiles. Decidir en T-12/T-34 si se cierran en `prod`.
 - **Controllers que aún no existen** (Proveedor, Producto, Material, Subcategoría, métodos de pago):

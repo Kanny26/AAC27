@@ -1,15 +1,14 @@
-# MEMORY — AAC27  (≤ 50 líneas · actualizado: 2026-11-26)
+# MEMORY — AAC27  (≤ 50 líneas · actualizado: 2026-11-28)
 
 ## Estado actual
 - Etapa: adopción GENESIS brownfield. Arnés (`.claude/`) y docs fundacionales ya en `develop` (PR #12).
-- Feature activa: ninguna en ciclo. Siguiente: PR B (D1) y luego spec `002-contrato-errores` (T-09).
-- Rama base: `develop` (`2ff3586`). `main` está obsoleta; no mergear a ella.
-- Última tarea completada: cierre de adopción GENESIS (PR #12 + `docs/genesis-closeout`).
-- Siguiente paso: PR B (D1, RF17/RF18) → `/feature` spec 002 (errores 404/405/415 hoy devuelven 500).
+- Feature activa: ninguna en ciclo. 
+- Última tarea completada: D1 cerrado (RF17/RF18).
+- Siguiente: spec `002-contrato-errores` (T-09).
 
 ## Decisiones recientes
 - Fuente única del arnés en `.claude/` (desviación de G4.7, enmienda 1.0.1 de la constitución).
-- D1: el vendedor ve solo sus propias ventas, también por cliente (RF17/RF18) → PR B.
+- D1: resuelta en fix/d1"
 - D2: el vendedor ve apartados de otros y esto se respeta (sin filtro por vendedor).
 - D3: Swagger cerrado en prod (`denyAll` + springdoc off) → se implementa en T-12.
 - Orden acordado: PR B, spec 002 (errores), luego spec 003 (Proveedor).
