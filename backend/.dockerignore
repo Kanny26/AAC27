@@ -1,10 +1,33 @@
-target/
-.mvn/wrapper/maven-wrapper.jar
-.mvn/wrapper/dists/
-.idea/
+# Git & Docs
+.git
+../.gitignore
+*.md
+LICENSE
+docs/
+
+# IDE & OS
+.idea
+.vscode
 *.iml
+.DS_Store
+Thumbs.db
+
+# Maven & Java build outputs
+target/
+*.jar
+*.war
+*.class
 *.log
-.env
-.env.*
-Dockerfile
+hs_err_pid*
+
+# Docker & Secrets
+Dockerfile*
+compose*.yaml
+docker-compose*.yml
 .dockerignore
+.env*
+*.pem
+*.key
+*.p12
+*.jks
+*.sql

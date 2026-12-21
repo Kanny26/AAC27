@@ -1,0 +1,30 @@
+# Git & Docs
+.git
+.gitignore
+*.md
+LICENSE
+docs/
+
+# IDE & OS
+.idea
+.vscode
+*.iml
+.DS_Store
+Thumbs.db
+
+# Node & Vite build outputs
+node_modules/
+dist/
+.vite/
+coverage/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Docker & Secrets
+Dockerfile*
+compose*.yaml
+docker-compose*.yml
+.dockerignore
+.env*
