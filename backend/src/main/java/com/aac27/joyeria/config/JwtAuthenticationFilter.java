@@ -51,6 +51,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     /** Nombre del header HTTP de autorización. */
     private static final String AUTH_HEADER = "Authorization";
 
+
+    @Override
+    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
+        String path = request.getServletPath();
+        return path.equals("/api/v1/auth/login")
+                || path.equals("/api/v1/auth/refresh-token")
+                || path.endsWith("/auth/login")
+                || path.endsWith("/auth/refresh-token");
+    }
+
     /**
      * Lógica principal del filtro. Ejecutada UNA vez por cada petición HTTP.
      *
@@ -58,6 +68,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      * @param response    Respuesta HTTP saliente
      * @param filterChain Cadena de filtros de Spring Security
      */
+
     @Override
     protected void doFilterInternal(
             @NonNull HttpServletRequest request,
